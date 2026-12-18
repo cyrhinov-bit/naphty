@@ -1,0 +1,43 @@
+{
+  "appId": "com.logic.crm",
+  "productName": "Naphty Service",
+  "copyright": "Copyright © 2026 Naphty Service",
+  "directories": {
+    "output": "release/",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-electron/**/*"
+  ],
+  "forceCodeSigning": false,
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "cyrhinov-bit",
+      "repo": "logic-crm",
+      "releaseType": "release"
+    }
+  ],
+  "win": {
+    "target": ["nsis", "portable", "zip"],
+    "icon": "build/icons/icon.ico",
+    "signAndEditExecutable": true,
+    "verifyUpdateCodeSignature": false
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Naphty Service",
+    "uninstallDisplayName": "Naphty Service",
+    "deleteAppDataOnUninstall": false
+  },
+  "mac": {
+    "target": ["dmg", "pkg"]
+  },
+  "linux": {
+    "target": ["AppImage", "deb"]
+  }
+}

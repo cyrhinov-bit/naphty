@@ -1,0 +1,76 @@
+/* QuoteCreation — page création/édition de devis (module devis LOGIC CRM).
+   Thème aligné sur logic.css (cards Bootstrap 5 + bordure carte). */
+
+.qc-page { display: flex; flex-direction: column; gap: 1rem; }
+
+.qc-header { display: flex; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+.qc-header .btn-back { flex-shrink: 0; }
+.qc-title { margin: 0; font-size: 1.35rem; }
+.qc-subtitle { margin: 0.15rem 0 0; color: #6c757d; font-size: 0.9rem; }
+
+.qc-section { background: #fff; border: 1px solid var(--logic-card-border, #e3e0d8); border-radius: 0.5rem; }
+.qc-section-head { padding: 0.75rem 1rem 0; }
+.qc-section-head h5 { margin: 0; font-size: 1rem; }
+.qc-section-head .qc-hint { margin: 0.2rem 0 0; color: #6c757d; font-size: 0.82rem; }
+.qc-section-body { padding: 0.75rem 1rem 1rem; }
+
+.qc-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(12, 1fr); }
+.qc-field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.qc-field.span-3 { grid-column: span 3; }
+.qc-field.span-4 { grid-column: span 4; }
+.qc-field.span-6 { grid-column: span 6; }
+.qc-field.span-8 { grid-column: span 8; }
+.qc-field.span-12 { grid-column: span 12; }
+@media (max-width: 768px) {
+  .qc-field.span-3, .qc-field.span-4, .qc-field.span-6, .qc-field.span-8 { grid-column: span 12; }
+}
+
+/* Presets validité */
+.qc-presets { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.qc-preset { border: 1px solid #ced4da; background: #fff; border-radius: 0.4rem; padding: 0.3rem 0.65rem; font-size: 0.85rem; cursor: pointer; }
+.qc-preset:hover { border-color: #0d9488; color: #0d9488; }
+.qc-preset.active { background: #0d9488; border-color: #0d9488; color: #fff; font-weight: 600; }
+
+/* Table prestations */
+.qc-table-wrap { overflow-x: auto; }
+table.prestations-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 960px; }
+.prestations-table th { background: #f6f8fa; text-align: left; padding: 0.5rem; border: 1px solid #e5e7eb; white-space: nowrap; }
+.prestations-table td { padding: 0.35rem; border: 1px solid #e5e7eb; vertical-align: middle; }
+.prestations-table input, .prestations-table select { width: 100%; }
+.prestations-table .num { text-align: right; }
+.prestations-table .net-cell { font-weight: 700; white-space: nowrap; }
+.prestations-table .net-cell .pct { font-weight: 400; color: #b8860b; font-size: 0.8em; }
+
+/* Marge interne — verrouillée, jamais exportée PDF */
+.marge-lock { background: rgba(25, 135, 84, 0.08); }
+.marge-lock input { background: #fff; }
+.marge-val { font-weight: 700; white-space: nowrap; }
+.marge-val.pos { color: #198754; }
+.marge-val.neg { color: #dc3545; }
+
+/* Bloc rentabilité interne */
+.qc-profit { margin-top: 0.75rem; background: rgba(25, 135, 84, 0.08); border: 1px solid #bfe3cf; border-radius: 0.5rem; padding: 0.6rem 0.9rem; font-size: 0.9rem; }
+.qc-profit .badge-interne { display: inline-block; font-size: 0.72rem; background: #198754; color: #fff; border-radius: 0.35rem; padding: 0.1rem 0.45rem; margin-left: 0.5rem; vertical-align: middle; }
+
+/* Totaux */
+.qc-totals { display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-end; font-size: 0.95rem; }
+.qc-totals .grand-total { font-size: 1.3rem; font-weight: 800; }
+.qc-discount-line { color: #b8860b; }
+
+/* Actions */
+.qc-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+.qc-actions .btn-save-preview { background: #0d9488; border-color: #0d9488; color: #fff; }
+.qc-actions .btn-save-preview:hover { background: #0b7f75; border-color: #0b7f75; color: #fff; }
+
+/* Aperçu PDF (modal large, iframe) */
+.qc-preview-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 1050; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.qc-preview-modal { background: #fff; border-radius: 0.6rem; width: min(960px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+.qc-preview-head { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1rem; border-bottom: 1px solid #e5e7eb; }
+.qc-preview-head strong { font-size: 1rem; }
+.qc-preview-body { flex: 1; min-height: 0; background: #525659; }
+.qc-preview-body iframe { width: 100%; height: 70vh; border: 0; background: #fff; }
+.qc-preview-foot { display: flex; gap: 0.6rem; justify-content: flex-end; padding: 0.7rem 1rem; border-top: 1px solid #e5e7eb; flex-wrap: wrap; }
+
+@media print {
+  .qc-page .no-print { display: none !important; }
+}

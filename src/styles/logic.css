@@ -1,0 +1,51 @@
+/* LOGIC CRM — thème adapté du template Jeweler (sidebar sombre + cards + tableaux).
+   Jeweler utilisait Bootstrap 3 + jQuery ; ici Bootstrap 5 + React sans jQuery.
+   Aucune donnée bijouterie conservée. */
+:root {
+  --logic-sidebar-bg: #232028;
+  --logic-sidebar-active: #c0842b;
+  --logic-bg: #f1f0ec;
+  --logic-card-border: #e3e0d8;
+}
+body { background: var(--logic-bg); font-family: 'Play', system-ui, sans-serif; }
+.logic-shell { display: flex; min-height: 100vh; }
+.logic-sidebar { width: 230px; background: var(--logic-sidebar-bg); color: #fff; display: flex; flex-direction: column; padding: 1rem; gap: 1rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.logic-brand { font-weight: 700; font-size: 1.4rem; letter-spacing: 2px; }
+.logic-sidebar nav { display: flex; flex-direction: column; gap: 0.25rem; }
+.logic-navlink { color: #d9d4c9; text-decoration: none; padding: 0.55rem 0.7rem; border-radius: 0.5rem; display: flex; gap: 0.6rem; align-items: center; }
+.logic-navlink:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.logic-navlink.active { background: var(--logic-sidebar-active); color: #fff; }
+.logic-navicon { width: 1.6rem; text-align: center; }
+.logic-logout { margin-top: auto; }
+.logic-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.logic-header { background: #fff; border-bottom: 1px solid var(--logic-card-border); padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.logic-title { font-size: 1.35rem; margin: 0; }
+.logic-subtitle { margin: 0; color: #6c757d; }
+.logic-userbox { display: flex; gap: 0.5rem; align-items: center; }
+.logic-useremail { font-size: 0.85rem; color: #555; }
+.logic-content { padding: 1.25rem 1.5rem; }
+.logic-footer { padding: 0.75rem 1.5rem; color: #888; font-size: 0.8rem; }
+.logic-state { padding: 2rem; text-align: center; color: #666; background: #fff; border-radius: 0.5rem; border: 1px solid var(--logic-card-border); }
+.logic-empty { color: #777; }
+.logic-kpi-label { font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 0.5px; }
+.logic-kpi-value { font-size: 1.4rem; font-weight: 700; }
+.logic-kpi-ok .logic-kpi-value { color: #198754; }
+.logic-kpi-warn .logic-kpi-value { color: #b8860b; }
+.logic-kpi-danger .logic-kpi-value { color: #dc3545; }
+.card { border: 1px solid var(--logic-card-border); }
+.table th { white-space: nowrap; }
+@media (max-width: 992px) {
+  .logic-sidebar { width: 70px; padding: 0.75rem 0.5rem; }
+  .logic-navlink span:last-child, .logic-brand, .logic-logout { font-size: 0; }
+  .logic-navlink span:last-child { display: none; }
+  .logic-brand::after { content: 'L'; font-size: 1.4rem; }
+  .logic-logout::after { content: '⏻'; font-size: 1rem; }
+}
+@media (max-width: 576px) {
+  .logic-content { padding: 0.75rem; }
+  .table { font-size: 0.82rem; }
+}
+@media print {
+  .logic-sidebar, .logic-header, .logic-footer, .no-print { display: none !important; }
+  .logic-content { padding: 0; }
+}
